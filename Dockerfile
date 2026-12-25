@@ -29,7 +29,7 @@ COPY . .
 
 # Install Laravel dependencies
 RUN composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
-
+RUN php artisan optimize:clear
 # Set permissions
 RUN chown -R www-data:www-data storage bootstrap/cache
 
