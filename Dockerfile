@@ -29,9 +29,12 @@ COPY . .
 
 # Install Laravel dependencies
 RUN composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
-RUN php artisan optimize:clear
+# Install Laravel dependencies
+RUN composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
+
 # Set permissions
 RUN chown -R www-data:www-data storage bootstrap/cache
+# Set permissions
 
 ENV PORT=10000
 
